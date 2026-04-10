@@ -1,0 +1,40 @@
+name: tonnage
+services:
+  - name: backend
+    source_dir: /backend
+    github:
+      repo: paretotech/tonnage
+      branch: main
+      deploy_on_push: true
+    run_command: uvicorn main:app --host 0.0.0.0 --port 8080
+    environment_slug: python
+    instance_size_slug: basic-xxs
+    envs:
+      - key: MAILGUN_API_KEY
+        scope: RUN_TIME
+        type: SECRET
+        value: your_mailgun_api_key_here
+      - key: MAILGUN_DOMAIN
+        scope: RUN_TIME
+        value: your_mailgun_domain_here
+      - key: FROM_EMAIL
+        scope: RUN_TIME
+        value: noreply@yourdomain.com
+      - key: FRONTEND_URL
+        scope: RUN_TIME
+        value: REPLACE_WITH_FRONTEND_URL_AFTER_FIRST_DEPLOY
+
+  - name: frontend
+    source_dir: /frontend
+    github:
+      repo: paretotech/tonnage
+      branch: main
+      deploy_on_push: true
+    build_command: npm install && npm run build
+    output_dir: dist
+    environment_slug: node-js
+    instance_size_slug: basic-xxs
+    envs:
+      - key: VITE_API_URL
+        scope: BUILD_TIME
+        value: REPLACE_WITH_BACKEND_URL_AFTER_FIRST_DEPLOY

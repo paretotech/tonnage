@@ -1,0 +1,15 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        orange: {
+          500: '#F97316',
+          600: '#EA580C',
+        },
+      },
+    },
+  },
+  plugins: [],
+}
